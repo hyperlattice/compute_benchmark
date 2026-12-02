@@ -16,7 +16,6 @@ void running_total(void){
 
     // Make long long to avoid number overflow
     long long total = 0; 
-
     long long upper_bound = 1e7;
 
     // Start the timer 
@@ -44,10 +43,14 @@ void running_total(void){
         printf("Peak RAM: %.2f MiB\n", ram_mib);
     }
 
+    double cpu_seconds = process_cpu_seconds();
+
+    if (cpu_seconds >= 0){
+        printf("CPU Seconds: %.4f seconds\n", cpu_seconds);
+    }
+
     // Print the final total 
     printf("The final total is %lld\n", total);
-
-    // Elapsed 
     printf("Elapsed time %f.", elapsed_s);
 }
 

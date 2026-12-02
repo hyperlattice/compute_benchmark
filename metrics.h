@@ -7,6 +7,7 @@
 #define METRICS_H
 
 double peak_ram_mib(void);
+double process_cpu_seconds(void);
 
 // to close ifndef
 #endif
