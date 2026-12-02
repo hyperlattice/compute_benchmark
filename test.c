@@ -34,7 +34,7 @@ void running_total(void){
     double elapsed_s = (double)(end-start) / CLOCKS_PER_SEC;
 
     // Print the final total 
-    printf("The final total is %d\n", total);
+    printf("The final total is %lld\n", total);
 
     // Elapsed 
     printf("Elapsed time %f.", elapsed_s);
