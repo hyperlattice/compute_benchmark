@@ -1,19 +1,23 @@
-#include <stdio.h>
-#include <time.h>
-
 /*
 Quick script to test hardware capabilities in C
 - Starting with a CPU capability test with the
 task of how many times per second the CPU can
 update a defined running total 
 */
+
+#include <stdio.h>
+#include <time.h>
+
+// Custom import
+#include "metrics.h"
+
 void running_total(void){
     int count = 1; 
 
     // Make long long to avoid number overflow
     long long total = 0; 
 
-    int upper_bound = 1e6;
+    long long upper_bound = 1e7;
 
     // Start the timer 
     clock_t start = clock();
@@ -32,6 +36,13 @@ void running_total(void){
 
     // Calculate the time it took
     double elapsed_s = (double)(end-start) / CLOCKS_PER_SEC;
+
+    // call RAM
+    double ram_mib = peak_ram_mib();
+
+    if (ram_mib >= 0.0) {
+        printf("Peak RAM: %.2f MiB\n", ram_mib);
+    }
 
     // Print the final total 
     printf("The final total is %lld\n", total);
